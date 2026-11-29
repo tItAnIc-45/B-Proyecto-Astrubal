@@ -1,0 +1,176 @@
+/* ==========================================================================
+   Contacto — datos institucionales + formulario
+   ========================================================================== */
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+  align-items: start;
+}
+
+.contact-info-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  padding: 1.35rem 1.4rem;
+  margin-bottom: 1rem;
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--surface-3) 24%, transparent), transparent 60%),
+    var(--surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--r-md);
+  overflow: hidden;
+  transition: transform var(--t), border-color var(--t);
+}
+
+.contact-info-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 3px;
+  height: 100%;
+  background: linear-gradient(180deg, var(--accent-gold), transparent);
+}
+
+.contact-info-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--border-glow);
+}
+
+.contact-info-card h3 {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--accent-gold);
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.contact-info-card h3 i {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 38px;
+  height: 38px;
+  border: 1px solid var(--border-glow);
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--accent-gold) 10%, transparent);
+  font-size: 0.9rem;
+}
+
+.contact-info-card p {
+  color: var(--text-muted);
+  font-size: 0.93rem;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+
+.map-container {
+  margin-top: 1rem;
+  border: 1px solid var(--border-color);
+  border-radius: var(--r-md);
+  overflow: hidden;
+  background: var(--surface-2);
+}
+
+.map-container iframe {
+  display: block;
+  width: 100%;
+  height: 220px;
+  border: 0;
+  filter: grayscale(0.2) contrast(1.02);
+}
+
+.form-reset {
+  margin: 0;
+}
+
+.contact-grid .form-reset {
+  position: sticky;
+  top: calc(var(--header-h) + 1.5rem);
+}
+
+.form-check {
+  margin-bottom: 1.25rem;
+}
+
+.contact-promise {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.85rem;
+  padding: 0.5rem 0.9rem;
+  background: color-mix(in srgb, var(--accent-gold) 8%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent-gold) 22%, transparent);
+  border-radius: var(--r-pill);
+  color: var(--text-muted);
+  font-size: 0.78rem;
+  line-height: 1.5;
+}
+
+.contact-promise i {
+  color: var(--accent-gold);
+}
+
+/* Mensaje de estado del formulario --------------------------------------- */
+
+.contact-status {
+  margin: 0.9rem 0 0;
+  padding: 0.7rem 0.9rem;
+  border: 1px solid var(--border-color);
+  border-radius: var(--r-sm);
+  background: color-mix(in srgb, var(--surface-2) 70%, transparent);
+  font-size: 0.85rem;
+  line-height: 1.55;
+  text-align: left;
+}
+
+.contact-status:empty {
+  display: none;
+}
+
+.contact-status--ok {
+  color: color-mix(in srgb, #16a34a 72%, var(--text-light));
+  border-color: color-mix(in srgb, #16a34a 32%, transparent);
+}
+
+.contact-status--error {
+  color: color-mix(in srgb, #dc2626 72%, var(--text-light));
+  border-color: color-mix(in srgb, #dc2626 32%, transparent);
+}
+
+.contact-status--info {
+  color: var(--accent-gold);
+  border-color: color-mix(in srgb, var(--accent-gold) 32%, transparent);
+}
+
+@media (max-width: 992px) {
+  .contact-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+  }
+
+  .contact-grid > * {
+    min-width: 0;
+  }
+
+  .contact-grid .form-reset {
+    position: static;
+  }
+}
+
+@media (max-width: 640px) {
+  .contact-info-card {
+    padding: 1.15rem 1.2rem;
+  }
+
+  .map-container iframe {
+    height: 190px;
+  }
+}
